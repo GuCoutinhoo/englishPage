@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Master Ultimate Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(135deg,#fbc2eb,#a18cd1);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+header{background:#6a1b9a;color:#fff;text-align:center;padding:30px 20px;width:100%;box-shadow:0 5px 15px rgba(0,0,0,0.2);position:sticky;top:0;z-index:100;}
+header h1{font-size:2rem;} header p{font-size:1.1rem;margin-top:5px;}
+main{max-width:900px;width:100%;padding:20px;}
+.progress-container{width:100%;background:#eee;border-radius:20px;overflow:hidden;margin-bottom:20px;height:25px;}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#ffeb3b,#fbc02d);border-radius:20px;transition:width 0.5s ease;}
+.score{background:#ffeb3b;color:#333;padding:12px 20px;border-radius:15px;font-weight:bold;margin-bottom:20px;display:inline-block;font-size:1.1rem;box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.exercise{background:#fff;border-radius:20px;padding:25px;margin:25px 0;box-shadow:0 10px 20px rgba(0,0,0,0.15);transition: transform 0.3s ease, box-shadow 0.3s ease;position:relative;}
+.exercise:hover{transform:translateY(-5px);box-shadow:0 15px 25px rgba(0,0,0,0.25);}
+h2{color:#6a1b9a;margin-bottom:15px;font-size:1.3rem;}
+input[type="radio"],input[type="text"]{margin:8px 0;padding:8px;border-radius:8px;border:1px solid #ccc;width:100%;}
+button{background:#6a1b9a;color:#fff;border:none;padding:12px 25px;margin-top:15px;border-radius:12px;cursor:pointer;font-size:1rem;transition:0.3s all;}
+button:hover{background:#4a148c;transform:scale(1.05);}
+.feedback{margin-top:12px;font-weight:bold;font-size:1.1rem;transition:all 0.3s ease;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:flex;justify-content:center;align-items:center;visibility:hidden;opacity:0;transition:0.3s;}
+.modal.active{visibility:visible;opacity:1;}
+.modal-content{background:#fff;padding:30px;border-radius:20px;text-align:center;max-width:400px;width:90%;box-shadow:0 10px 20px rgba(0,0,0,0.25);animation:pop 0.5s ease;position:relative;}
+@keyframes pop{0%{transform:scale(0.5);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.confetti{position:absolute;width:10px;height:10px;background:gold;top:0;animation:fall 2s linear infinite;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(500px) rotate(360deg);}}
+@media(max-width:600px){button{width:100%;} input[type="text"]{font-size:1rem;}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>English Master Ultimate Pro</h1>
+<p>Treine inglês de forma divertida e interativa! 🏆</p>
+</header>
+
+<main>
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="score" id="score">Pontuação: 0</div>
+
+<!-- 10 Exercícios -->
+<div class="exercise">
+<h2>1️⃣ She ____ to school every day.</h2>
+<input type="radio" id="q1a" name="q1" value="go"><label for="q1a"> go</label><br>
+<input type="radio" id="q1b" name="q1" value="goes"><label for="q1b"> goes</label><br>
+<input type="radio" id="q1c" name="q1" value="going"><label for="q1c"> going</label><br>
+<button onclick="checkAnswer('q1','goes','fb1')">Verificar</button>
+<p class="feedback" id="fb1"></p>
+</div>
+
+<div class="exercise">
+<h2>2️⃣ I ____ a book right now.</h2>
+<input type="text" id="q2">
+<button onclick="checkAnswerText('q2','am reading','fb2')">Verificar</button>
+<p class="feedback" id="fb2"></p>
+</div>
+
+<div class="exercise">
+<h2>3️⃣ Traduza para inglês: Eu gosto de sorvete 🍦</h2>
+<input type="text" id="q3">
+<button onclick="checkAnswerText('q3','i like ice cream','fb3')">Verificar</button>
+<p class="feedback" id="fb3"></p>
+</div>
+
+<div class="exercise">
+<h2>4️⃣ "Good morning" significa:</h2>
+<input type="radio" id="q4a" name="q4" value="Boa noite"><label for="q4a"> Boa noite</label><br>
+<input type="radio" id="q4b" name="q4" value="Bom dia"><label for="q4b"> Bom dia</label><br>
+<input type="radio" id="q4c" name="q4" value="Olá"><label for="q4c"> Olá</label><br>
+<button onclick="checkAnswer('q4','Bom dia','fb4')">Verificar</button>
+<p class="feedback" id="fb4"></p>
+</div>
+
+<div class="exercise">
+<h2>5️⃣ They ____ soccer every weekend.</h2>
+<input type="text" id="q5">
+<button onclick="checkAnswerText('q5','play','fb5')">Verificar</button>
+<p class="feedback" id="fb5"></p>
+</div>
+
+<div class="exercise">
+<h2>6️⃣ He ____ coffee in the morning ☕</h2>
+<input type="radio" id="q6a" name="q6" value="drink"><label for="q6a"> drink</label><br>
+<input type="radio" id="q6b" name="q6" value="drinks"><label for="q6b"> drinks</label><br>
+<input type="radio" id="q6c" name="q6" value="drinking"><label for="q6c"> drinking</label><br>
+<button onclick="checkAnswer('q6','drinks','fb6')">Verificar</button>
+<p class="feedback" id="fb6"></p>
+</div>
+
+<div class="exercise">
+<h2>7️⃣ We ____ to the park yesterday 🏞️</h2>
+<input type="radio" id="q7a" name="q7" value="go"><label for="q7a"> go</label><br>
+<input type="radio" id="q7b" name="q7" value="went"><label for="q7b"> went</label><br>
+<input type="radio" id="q7c" name="q7" value="gone"><label for="q7c"> gone</label><br>
+<button onclick="checkAnswer('q7','went','fb7')">Verificar</button>
+<p class="feedback" id="fb7"></p>
+</div>
+
+<div class="exercise">
+<h2>8️⃣ She ____ a lot of water every day 💧</h2>
+<input type="text" id="q8">
+<button onclick="checkAnswerText('q8','drinks','fb8')">Verificar</button>
+<p class="feedback" id="fb8"></p>
+</div>
+
+<div class="exercise">
+<h2>9️⃣ Traduza para inglês: Eu estou aprendendo inglês 📚</h2>
+<input type="text" id="q9">
+<button onclick="checkAnswerText('q9','i am learning english','fb9')">Verificar</button>
+<p class="feedback" id="fb9"></p>
+</div>
+
+<div class="exercise">
+<h2>🔟 They ____ TV every evening 📺</h2>
+<input type="radio" id="q10a" name="q10" value="watch"><label for="q10a"> watch</label><br>
+<input type="radio" id="q10b" name="q10" value="watches"><label for="q10b"> watches</label><br>
+<input type="radio" id="q10c" name="q10" value="watching"><label for="q10c"> watching</label><br>
+<button onclick="checkAnswer('q10','watch','fb10')">Verificar</button>
+<p class="feedback" id="fb10"></p>
+</div>
+
+<div style="text-align:center;margin:30px 0;">
+<button onclick="showModal()">Finalizar Exercícios</button>
+</div>
+</main>
+
+<!-- Modal -->
+<div class="modal" id="resultModal">
+<div class="modal-content" id="modalContent">
+<h2>🎉 Parabéns!</h2>
+<p id="finalScore"></p>
+<p id="rankMessage"></p>
+<button onclick="closeModal()">Fechar</button>
+</div>
+</div>
+
+<!-- Sons -->
+<audio id="soundCorrect" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
+<audio id="soundWrong" src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"></audio>
+
+<script>
+let totalScore=0;
+const maxScore=100;
+let answeredCount=0;
+
+function updateScore(){
+  document.getElementById('score').textContent="Pontuação: "+totalScore;
+  const progress=(answeredCount/10)*100;
+  document.getElementById('progressBar').style.width=progress+"%";
+}
+
+function playSound(correct){
+  const audio=correct?document.getElementById('soundCorrect'):document.getElementById('soundWrong');
+  audio.currentTime=0; audio.play();
+}
+
+function checkAnswer(name,correct,feedbackId){
+  const answer=document.querySelector(`input[name="${name}"]:checked`);
+  const feedback=document.getElementById(feedbackId);
+  if(!answer){feedback.textContent="Selecione uma opção!";feedback.style.color="red";return;}
+  answeredCount++;
+  if(answer.value===correct){
+    feedback.textContent="Correto! ✅";feedback.style.color="green";playSound(true);
+  } else {
+    feedback.textContent=`Errado! ❌ Resposta correta: '${correct}'`;feedback.style.color="red";playSound(false);
+  }
+  updateScore();
+}
+
+function checkAnswerText(inputId,correct,feedbackId){
+  const answer=document.getElementById(inputId).value.trim().toLowerCase();
+  const feedback=document.getElementById(feedbackId);
+  answeredCount++;
+  if(answer===correct.toLowerCase()){feedback.textContent="Correto! ✅";feedback.style.color="green";playSound(true);}
+  else{feedback.textContent=`Errado! ❌ Resposta correta: '${correct}'`;feedback.style.color="red";playSound(false);}
+  updateScore();
+}
+
+function showModal(){
+  document.getElementById('finalScore').textContent=`Sua pontuação final: ${totalScore} / ${maxScore} 🎯`;
+  const rankMessage=document.getElementById('rankMessage');
+  if(totalScore>=90) rankMessage.textContent="🏅 Excelente! Você é um mestre do inglês!";
+  else if(totalScore>=70) rankMessage.textContent="🥈 Muito bom! Continue praticando!";
+  else if(totalScore>=50) rankMessage.textContent="🥉 Bom trabalho! Mais prática te leva ao topo!";
+  else rankMessage.textContent="📚 Continue estudando, você consegue!";
+  createConfetti();
+  document.getElementById('resultModal').classList.add('active');
+}
+
+function closeModal(){
+  document.getElementById('resultModal').classList.remove('active');
+  const confettiElements=document.querySelectorAll('.confetti');
+  confettiElements.forEach(el=>el.remove());
+}
+
+function createConfetti(){
+  for(let i=0;i<50;i++){
+    const confetti=document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left=Math.random()*90+"%";
+    confetti.style.background=['#ffeb3b','#f44336','#4caf50','#2196f3'][Math.floor(Math.random()*4)];
+    document.getElementById('modalContent').appendChild(confetti);
+  }
+}
+</script>
+
+</body>
+</html>
